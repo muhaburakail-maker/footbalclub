@@ -1,0 +1,33 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = "mysql://root:@localhost:3306/ epms"
+}
+
+// Table y'abakoresha system
+model User {
+  id       Int    @id @default(autoincrement())
+  username String @unique
+  password String
+}
+
+// Table ya Department
+model Department {
+  id        Int        @id @default(autoincrement())
+  name      String     @unique
+  employees Employee[]
+}
+
+// Table y'Abakozi
+model Employee {
+  id           Int        @id @default(autoincrement())
+  name         String
+  email        String     @unique
+  position     String
+  salary       Float
+  departmentId Int
+  department   Department @relation(fields: [departmentId], references: [id])
+}
